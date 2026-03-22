@@ -1,0 +1,31 @@
+﻿--- Paquete NuGets Utilizados ---
+PdfiumViewer: Version 2.13.0
+PdfiumViewer.Native.x86_64.v8: Version 2018.4.8.256
+
+--- Notas ---
+Para compilar el proyecto debe estar en arquitectura x64
+
+--- Impresion ---
+Acciones WebSocket disponibles:
+- GetPrinters
+- PrintDocument
+- PrintEscPos
+
+`PrintDocument` soporta:
+- PDF en `Documents` (base64 en JSON).
+- ESC/POS RAW en `Documents` (base64 en JSON).
+- ESC/POS RAW en `DocumentsHex` (hexadecimal).
+
+Ejemplo para Epson POS con ESC/POS:
+{
+  "Action": "PrintEscPos",
+  "ResponseModel": {
+    "NamePrinter": "EPSON TM-T20III Receipt",
+    "DocumentFormat": "ESC_POS",
+    "DocumentsHex": [
+      "1B401B6101434F4D50524F42414E54450A1B61003132333435363738390A0A1D5601"
+    ]
+  }
+}
+
+Si usa `PrintDocument` con `DocumentFormat = "AUTO"`, el servicio detecta PDF por la cabecera `%PDF`; si no la encuentra, imprime el contenido como RAW/ESC_POS.
